@@ -134,6 +134,42 @@
   }
 
   /* ---------------------------------------------------------------------- *
+   * Media switch (SVG-Linien  ⇄  behandelte Fotos)
+   * Fotos werden erst beim ersten Wechsel auf "Foto" geladen (lazy) —
+   * fehlt eine Datei, bleibt der Platzhalter statt eines kaputten Bildes.
+   * ---------------------------------------------------------------------- */
+
+  function initMediaSwitch() {
+    var list = document.querySelector('.services');
+    var buttons = document.querySelectorAll('.media-switch__btn');
+    if (!list || !buttons.length) return;
+
+    var photosLoaded = false;
+    function loadPhotos() {
+      if (photosLoaded) return;
+      photosLoaded = true;
+      list.querySelectorAll('.service__photo[data-src]').forEach(function (img) {
+        img.addEventListener('error', function () { img.classList.add('is-missing'); });
+        img.src = img.getAttribute('data-src');
+      });
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var mode = btn.getAttribute('data-media');
+        if (mode === 'photo') loadPhotos();
+        list.classList.toggle('services--photo', mode === 'photo');
+        list.classList.toggle('services--svg', mode !== 'photo');
+        buttons.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------------------- *
    * Contact form (frontend only — no backend yet)
    * ---------------------------------------------------------------------- */
 
@@ -181,6 +217,7 @@
     initMenu();
     initHeaderScroll();
     initReveal();
+    initMediaSwitch();
     initForm();
   }
 

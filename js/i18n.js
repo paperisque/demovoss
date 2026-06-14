@@ -31,7 +31,7 @@ window.I18N = {
       { title: 'Europaweit', desc: 'Wir reisen zu Ihnen — nach Vereinbarung, ohne Hektik.' },
     ],
 
-    servicesKicker: 'Leistungen', servicesTitle: 'Fünf Disziplinen, eine Hand.',
+    servicesKicker: 'Leistungen', servicesTitle: 'Fünf Disziplinen, eine Hand.', mediaPhoto: 'Foto',
     services: [
       { title: 'Premium-Fahrzeuge', desc: 'Öffnung verriegelter Oberklasse- und Sammlerfahrzeuge — ohne Schäden an Lack, Dichtung oder Elektronik.' },
       { title: 'Hochsicherheitstresore', desc: 'Tresore und Wertschränke aller Sicherheitsklassen — vom Wertschutzschrank bis zur Tresorraumtür.' },
@@ -86,7 +86,7 @@ window.I18N = {
       { title: 'Across Europe', desc: 'We travel to you — by appointment, without haste.' },
     ],
 
-    servicesKicker: 'Services', servicesTitle: 'Five disciplines, one hand.',
+    servicesKicker: 'Services', servicesTitle: 'Five disciplines, one hand.', mediaPhoto: 'Photo',
     services: [
       { title: 'Premium vehicles', desc: 'Opening of locked luxury and collector cars — with no damage to paint, seals or electronics.' },
       { title: 'High-security safes', desc: 'Safes and strongboxes of every security class — from valuables cabinet to vault door.' },
@@ -141,7 +141,7 @@ window.I18N = {
       { title: 'По всей Европе', desc: 'Приезжаем к вам — по записи, без спешки.' },
     ],
 
-    servicesKicker: 'Услуги', servicesTitle: 'Пять дисциплин — одни руки.',
+    servicesKicker: 'Услуги', servicesTitle: 'Пять дисциплин — одни руки.', mediaPhoto: 'Фото',
     services: [
       { title: 'Премиальные авто', desc: 'Вскрытие запертых автомобилей премиум-класса и коллекционных — без вреда лаку, уплотнителям и электронике.' },
       { title: 'Высокосекретные сейфы', desc: 'Сейфы и шкафы всех классов защиты — от шкафа для ценностей до двери хранилища.' },

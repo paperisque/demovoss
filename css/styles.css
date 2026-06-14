@@ -483,20 +483,144 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .trust__desc { font-size: 13.5px; line-height: 1.6; color: var(--ink-3); }
 
 /* --------------------------------------------------------------- Services */
+/* Darstellungs-Umschalter (SVG / Foto) — gleiche Logik wie der Sprachwähler */
+.section__head--row {
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  max-width: none;
+}
+.section__head--row .section__head-main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 40ch;
+}
+.media-switch {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.media-switch__btn {
+  background: transparent;
+  border: none;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding: 6px 14px;
+  border-radius: 999px;
+  transition: background-color .2s var(--ease), color .2s var(--ease);
+}
+.media-switch__btn:hover { color: var(--ink); }
+.media-switch__btn.is-active { background: var(--gold); color: #0a0a0c; font-weight: 500; }
+
 .services { border-top: 1px solid var(--line); }
 .service {
   display: grid;
-  grid-template-columns: 120px 1fr;
-  gap: clamp(16px, 4vw, 48px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(22px, 4vw, 60px);
   align-items: start;
-  padding: clamp(28px, 4vw, 46px) 0;
+  padding: clamp(30px, 4.5vw, 58px) 0;
   border-bottom: 1px solid var(--line);
 }
-.service__n {
+/* Einheitlich: Bild immer links, Text immer rechts — kein Wechsel */
+
+.service__media {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(120% 100% at 50% 0%, var(--gold-soft), transparent 62%),
+    var(--panel);
+}
+/* feine Eck-Passmarken (Atmosphäre / Präzision) */
+.service__media::before,
+.service__media::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--gold-line);
+  z-index: 2;
+  pointer-events: none;
+}
+.service__media::before { top: 10px; right: 10px; border-left: 0; border-bottom: 0; }
+.service__media::after  { bottom: 10px; left: 10px; border-right: 0; border-top: 0; }
+
+.service__tag {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  z-index: 3;
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   color: var(--ink-faint);
-  padding-top: 8px;
+}
+
+/* Variante A — gezeichnete Linien */
+.service__art { position: relative; z-index: 1; width: 82%; height: auto; color: var(--gold); }
+.service__art .ln,
+.service__art .ln-2,
+.service__art .dash { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.service__art .ln   { stroke: currentColor; stroke-width: 1.6; }
+.service__art .ln-2 { stroke: rgba(255, 255, 255, 0.18); stroke-width: 1.2; }
+.service__art .dash { stroke: rgba(200, 164, 77, 0.5); stroke-width: 1.2; stroke-dasharray: 4 5; }
+.service__art .dot  { fill: currentColor; stroke: none; }
+.service__art .code { fill: currentColor; font-family: var(--font-mono); font-size: 16px; letter-spacing: 1px; }
+
+/* Variante B — behandeltes Foto (Slot; reale Datei → assets/img/service-0X.jpg) */
+.service__ph {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: none;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.service__photo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+  /* Duplex: entsättigen und in die Gold/Schwarz-Palette ziehen */
+  filter: grayscale(1) contrast(1.05) brightness(0.92) sepia(0.4) hue-rotate(-8deg) saturate(1.5);
+}
+.services--photo .service__art { display: none; }
+.services--photo .service__ph { display: grid; }
+.services--photo .service__photo { display: block; }
+.services--photo .service__photo.is-missing { display: none; }
+/* Foto-Modus: kein harter Rahmen — die in die Datei eingebackene Vignette läuft selbst in den Hintergrund */
+.services--photo .service__media { border-color: transparent; }
+.services--photo .service__media::before,
+.services--photo .service__media::after { display: none; }
+
+.service__n {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+  margin-bottom: 14px;
 }
 .service__title {
   font-family: var(--font-display);
@@ -505,7 +629,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: var(--ink);
   margin-bottom: 10px;
 }
-.service__desc { font-size: 15px; line-height: 1.65; color: var(--ink-3); max-width: 62ch; }
+.service__desc { font-size: 15px; line-height: 1.65; color: var(--ink-3); max-width: 52ch; }
 
 /* ---------------------------------------------------------------- Process */
 .process {
@@ -723,8 +847,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   }
   .trust__item:first-child { border-top: none; }
 
-  .service { grid-template-columns: 1fr; gap: 8px; }
-  .service__n { padding-top: 0; }
+  .service { grid-template-columns: 1fr; gap: 18px; }
+  .service__art { width: 72%; }
 
   .process { grid-template-columns: 1fr; gap: 34px; }
 
