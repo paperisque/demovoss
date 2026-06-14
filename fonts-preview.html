@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOSS — Schrift-Vergleich · Latein vs. Kyrillisch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Onest:wght@300;400;500;600&family=Golos+Text:wght@400;500;600&family=Rubik:wght@300;400;500;600&family=Manrope:wght@300;400;500;600&family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600&family=Poppins:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0c; --ink: #f4f1ea; --ink-2: #b4b0a6; --ink-3: #88857c;
+    --gold: #c8a44d; --line: rgba(255,255,255,0.08);
+    --mono: 'JetBrains Mono', monospace;
+  }
+  body {
+    background: var(--bg); color: var(--ink-2);
+    font-family: 'Onest', sans-serif;
+    padding: clamp(18px, 4vw, 56px);
+    -webkit-font-smoothing: antialiased;
+  }
+  .page-head { max-width: 980px; margin: 0 auto 44px; }
+  .page-head .tag {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
+  }
+  .page-head h1 { font-weight: 600; color: var(--ink); font-size: 28px; margin-bottom: 12px; }
+  .page-head p { font-size: 15px; line-height: 1.65; max-width: 70ch; margin-bottom: 8px; }
+  .page-head b { color: var(--ink); }
+  .page-head .warn { color: #e7b27a; }
+
+  .grid { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+
+  .card {
+    border: 1px solid var(--line); border-radius: 12px;
+    padding: clamp(20px, 3vw, 34px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.015), transparent);
+  }
+  .card.best { border-color: rgba(200,164,77,0.4); }
+  .card__label {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .1em;
+    color: var(--gold); margin-bottom: 18px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap;
+  }
+  .card__note { color: var(--ink-3); letter-spacing: 0; font-size: 11px; }
+  .card__note.bad { color: #d98a8a; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); }
+  .col { min-width: 0; }
+  .col + .col { border-left: 1px solid var(--line); padding-left: clamp(20px, 3vw, 40px); }
+  .script { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--ink-3); margin-bottom: 12px; }
+
+  .hero {
+    font-weight: 300;
+    font-size: clamp(28px, 3.4vw, 50px);
+    line-height: 1.07; letter-spacing: -0.015em;
+    color: var(--ink); margin-bottom: 12px;
+  }
+  .sub { font-size: clamp(20px, 2vw, 27px); font-weight: 500; color: #e8e4db; line-height: 1.12; margin-bottom: 14px; }
+  .body { font-size: 14px; line-height: 1.65; color: var(--ink-3); }
+
+  /* je Karte eine Familie für ALLES (Latein + Kyrillisch) */
+  .f-outfit  .hero, .f-outfit  .sub, .f-outfit  .body { font-family: 'Outfit'; }
+  .f-onest   .hero, .f-onest   .sub, .f-onest   .body { font-family: 'Onest'; }
+  .f-golos   .hero, .f-golos   .sub, .f-golos   .body { font-family: 'Golos Text'; }
+  .f-rubik   .hero, .f-rubik   .sub, .f-rubik   .body { font-family: 'Rubik'; }
+  .f-manrope .hero, .f-manrope .sub, .f-manrope .body { font-family: 'Manrope'; }
+  .f-nunito  .hero, .f-nunito  .sub, .f-nunito  .body { font-family: 'Nunito Sans'; }
+  .f-poppins .hero, .f-poppins .sub, .f-poppins .body { font-family: 'Poppins'; }
+
+  @media (max-width: 720px) {
+    .cols { grid-template-columns: 1fr; }
+    .col + .col { border-left: none; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-head">
+  <div class="tag">VOSS · Schrift-Vergleich</div>
+  <h1>Latein vs. Kyrillisch — dieselbe Headline, links DE, rechts RU</h1>
+  <p>Nur Kandidaten mit <b>echter Kyrillik</b>. So siehst du sofort, ob Latein und
+  Kyrillisch <b>aus einem Guss</b> wirken (gleicher Strich, gleiche Rundung) — daran scheitern viele „schöne“ Fonts.</p>
+  <p class="warn">⚠ Wichtig: <b>Poppins hat KEINE kyrillischen Glyphen.</b> Im RU-Text springt der Browser auf eine
+  System-Schrift — das war die „hässliche“ Kyrillik. Poppins steht unten nur als Beweis ganz am Ende.</p>
+  <p><b>Google Sans / Product Sans</b> ist proprietär (nicht frei). Optisch am nächsten frei: <b>Outfit</b> (1. Karte) —
+  aber <span class="warn">ohne Kyrillik</span>. Mit „Google-Sans-Gefühl“ <b>und</b> echter Kyrillik: <b>Onest</b> (2. Karte).</p>
+  <p>Achte auf <b>а · е · о · г · д · я · ж</b> (Kyrillisch) gegen <b>a · e · o · g · ß</b> (Latein).</p>
+</div>
+
+<div class="grid">
+
+  <div class="card f-outfit">
+    <div class="card__label">Outfit <span class="card__note bad">≈ Google Sans optisch am nächsten — ABER KEINE Kyrillik (RU rechts = System-Fallback)</span></div>
+    <div class="cols">
+      <div class="col">
+        <div class="script">LATEIN · DE (≈ Google Sans)</div>
+        <div class="hero">Wir öffnen, was sich nicht öffnen lässt.</div>
+        <div class="sub">Fünf Disziplinen, eine Hand.</div>
+        <div class="body">Diskrete, legale und schadenfreie Öffnung von Hochsicherheitstresoren und Premium-Fahrzeugen.</div>
+      </div>
+      <div class="col">
+        <div class="script">КИРИЛЛИЦА · RU (Fallback — Problem!)</div>
+        <div class="hero">Открываем то, что не открывается.</div>
+        <div class="sub">Пять дисциплин — одни руки.</div>
+        <div class="body">Дискретное, законное и бережное вскрытие высокосекретных сейфов и премиальных автомобилей.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card best f-onest">
+    <div class="card__label">Onest <span class="card__note">≈ Google-Sans-Gefühl + native Kyrillik, klein & groß gut · kostenlos · EMPFEHLUNG</span></div>
+    <div class="cols">
+      <div class="col">
+        <div class="script">LATEIN · DE</div>
+        <div class="hero">Wir öffnen, was sich nicht öffnen lässt.</div>
+        <div class="sub">Fünf Disziplinen, eine Hand.</div>
+        <div class="body">Diskrete, legale und schadenfreie Öffnung von Hochsicherheitstresoren und Premium-Fahrzeugen.</div>
+      </div>
+      <div class="col">
+        <div class="script">КИРИЛЛИЦА · RU</div>
+        <div class="hero">Открываем то, что не открывается.</div>
+        <div class="sub">Пять дисциплин — одни руки.</div>
+        <div class="body">Дискретное, законное и бережное вскрытие высокосекретных сейфов и премиальных автомобилей.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card f-golos">
+    <div class="card__label">Golos Text <span class="card__note">für Kyrillik entworfen, neutral-premium · kostenlos</span></div>
+    <div class="cols">
+      <div class="col">
+        <div class="script">LATEIN · DE</div>
+        <div class="hero">Wir öffnen, was sich nicht öffnen lässt.</div>
+        <div class="sub">Fünf Disziplinen, eine Hand.</div>
+        <div class="body">Diskrete, legale und schadenfreie Öffnung von Hochsicherheitstresoren und Premium-Fahrzeugen.</div>
+      </div>
+      <div class="col">
+        <div class="script">КИРИЛЛИЦА · RU</div>
+        <div class="hero">Открываем то, что не открывается.</div>
+        <div class="sub">Пять дисциплин — одни руки.</div>
+        <div class="body">Дискретное, законное и бережное вскрытие высокосекретных сейфов и премиальных автомобилей.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card f-rubik">
+    <div class="card__label">Rubik <span class="card__note">leicht abgerundete Ecken, modern-freundlich, gute Kyrillik · kostenlos</span></div>
+    <div class="cols">
+      <div class="col">
+        <div class="script">LATEIN · DE</div>
+        <div class="hero">Wir öffnen, was sich nicht öffnen lässt.</div>
+        <div class="sub">Fünf Disziplinen, eine Hand.</div>
+        <div class="body">Diskrete, legale und schadenfreie Öffnung von Hochsicherheitstresoren und Premium-Fahrzeugen.</div>
+      </div>
+      <div class="col">
+        <div class="script">КИРИЛЛИЦА · RU</div>
+        <div class="hero">Открываем то, что не открывается.</div>
+        <div class="sub">Пять дисциплин — одни руки.</div>
+        <div class="body">Дискретное, законное и бережное вскрытие высокосекретных сейфов и премиальных автомобилей.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card f-manrope">
+    <div class="card__label">Manrope <span class="card__note">geometrisch, premium, semi-rund, gute Kyrillik · kostenlos</span></div>
+    <div class="cols">
+      <div class="col">
+        <div class="script">LATEIN · DE</div>
+        <div class="hero">Wir öffnen, was sich nicht öffnen lässt.</div>
+        <div class="sub">Fünf Disziplinen, eine Hand.</div>
+        <div class="body">Diskrete, legale und schadenfreie Öffnung von Hochsicherheitstresoren und Premium-Fahrzeugen.</div>
+      </div>
+      <div class="col">
+        <div class="script">КИРИЛЛИЦА · RU</div>
+        <div class="hero">Открываем то, что не открывается.</div>
+        <div class="sub">Пять дисциплин — одни руки.</div>
+        <div class="body">Дискретное, законное и бережное вскрытие высокосекретных сейфов и премиальных автомобилей.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card f-nunito">
+    <div class="card__label">Nunito Sans <span class="card__note">rund & weich, gute Kyrillik — evtl. zu „soft“ für die Marke · kostenlos</span></div>
+    <div class="cols">
+      <div class="col">
+        <div class="script">LATEIN · DE</div>
+        <div class="hero">Wir öffnen, was sich nicht öffnen lässt.</div>
+        <div class="sub">Fünf Disziplinen, eine Hand.</div>
+        <div class="body">Diskrete, legale und schadenfreie Öffnung von Hochsicherheitstresoren und Premium-Fahrzeugen.</div>
+      </div>
+      <div class="col">
+        <div class="script">КИРИЛЛИЦА · RU</div>
+        <div class="hero">Открываем то, что не открывается.</div>
+        <div class="sub">Пять дисциплин — одни руки.</div>
+        <div class="body">Дискретное, законное и бережное вскрытие высокосекретных сейфов и премиальных автомобилей.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card f-poppins">
+    <div class="card__label">Poppins <span class="card__note bad">KEINE Kyrillik — rechts ist NICHT Poppins, sondern System-Fallback (das „hässliche“)</span></div>
+    <div class="cols">
+      <div class="col">
+        <div class="script">LATEIN · DE (echtes Poppins, gut)</div>
+        <div class="hero">Wir öffnen, was sich nicht öffnen lässt.</div>
+        <div class="sub">Fünf Disziplinen, eine Hand.</div>
+        <div class="body">Diskrete, legale und schadenfreie Öffnung von Hochsicherheitstresoren und Premium-Fahrzeugen.</div>
+      </div>
+      <div class="col">
+        <div class="script">КИРИЛЛИЦА · RU (Fallback — Problem!)</div>
+        <div class="hero">Открываем то, что не открывается.</div>
+        <div class="sub">Пять дисциплин — одни руки.</div>
+        <div class="body">Дискретное, законное и бережное вскрытие высокосекретных сейфов и премиальных автомобилей.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
